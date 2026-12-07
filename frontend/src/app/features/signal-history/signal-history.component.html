@@ -1,0 +1,31 @@
+<section class="page">
+  <h1 class="font-display">Signal-Historie</h1>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <div class="signal-grid">
+    @for (signal of signals; track signal.id) {
+      <article class="signal-card">
+        <div class="signal-header">
+          <span [class]="badgeClass(signal.type)">{{ signal.type }}</span>
+          <span class="symbol font-mono">{{ signal.symbol }}</span>
+          <span class="confidence numeric">{{ (signal.confidence * 100) | number: '1.0-0' }}%</span>
+        </div>
+        <p class="reasoning">{{ signal.reasoning }}</p>
+        @if (signal.riskFlags.length > 0) {
+          <div class="risk-flags">
+            @for (flag of signal.riskFlags; track flag) {
+              <span class="flag">{{ flag }}</span>
+            }
+          </div>
+        }
+        <div class="timestamp numeric">{{ signal.generatedAt | date: 'dd.MM.yyyy HH:mm' }} Uhr</div>
+      </article>
+    }
+    @empty {
+      <p class="empty">Noch keine Signale generiert.</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<section class="page">
+  <h1 class="font-display">Watchlist</h1>
+
+  <form class="add-form" (ngSubmit)="add()">
+    <input
+      type="text"
+      class="font-mono"
+      [(ngModel)]="newSymbol"
+      name="symbol"
+      placeholder="Symbol (z.B. AAPL)"
+      required
+    />
+    <input
+      type="text"
+      class="font-mono"
+      [(ngModel)]="newIsin"
+      name="isin"
+      placeholder="ISIN (optional, 12 Zeichen)"
+      maxlength="12"
+    />
+    <input
+      type="text"
+      class="font-mono"
+      [(ngModel)]="newWkn"
+      name="wkn"
+      placeholder="WKN (optional, 6 Zeichen)"
+      maxlength="6"
+    />
+    <button type="submit">Hinzufuegen</button>
+  </form>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <table class="watchlist-table">
+    <thead>
+      <tr>
+        <th>Symbol</th>
+        <th>ISIN</th>
+        <th>WKN</th>
+        <th>Hinzugefuegt</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items; track item.id) {
+        <tr>
+          <td class="font-mono">{{ item.symbol }}</td>
+          <td class="font-mono">{{ item.isin || '–' }}</td>
+          <td class="font-mono">{{ item.wkn || '–' }}</td>
+          <td>{{ item.addedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+          <td><button class="remove" (click)="remove(item.id)">Entfernen</button></td>
+        </tr>
+      }
+      @empty {
+        <tr>
+          <td colspan="5" class="empty">Noch keine Watchlist-Eintraege.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

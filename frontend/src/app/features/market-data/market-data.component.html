@@ -1,0 +1,38 @@
+<section class="page">
+  <h1 class="font-display">Marktdaten</h1>
+
+  <form class="search-row" (ngSubmit)="search()">
+    <input
+      type="text"
+      class="font-mono"
+      [(ngModel)]="symbolInput"
+      name="symbol"
+      placeholder="Symbol, z.B. AAPL"
+      autocomplete="off"
+    />
+    <button type="submit">Suchen</button>
+  </form>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @if (quote) {
+    <div class="quote-card">
+      <div class="quote-main">
+        <span class="symbol font-display">{{ quote.symbol }}</span>
+        <span class="price numeric">{{ quote.current | number: '1.2-2' }}</span>
+        <span class="change numeric" [class.positive]="quote.changePercent >= 0" [class.negative]="quote.changePercent < 0">
+          {{ quote.changePercent >= 0 ? '+' : '' }}{{ quote.changePercent | number: '1.2-2' }}%
+        </span>
+      </div>
+      <div class="quote-meta numeric">
+        <span>Hoch: {{ quote.dayHigh | number: '1.2-2' }}</span>
+        <span>Tief: {{ quote.dayLow | number: '1.2-2' }}</span>
+        <span>Vortag: {{ quote.previousClose | number: '1.2-2' }}</span>
+      </div>
+    </div>
+  }
+
+  <div #chartContainer class="chart-container"></div>
+</section>

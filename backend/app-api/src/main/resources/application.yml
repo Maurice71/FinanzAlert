@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: finanzalert
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${DB_NAME:finanzalert}
+    username: ${DB_USERNAME:finanzalert}
+    password: ${DB_PASSWORD:finanzalert}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+twelvedata:
+  api-key: ${TWELVEDATA_API_KEY:}
+  base-url: https://api.twelvedata.com
+
+alphavantage:
+  api-key: ${ALPHAVANTAGE_API_KEY:}
+  base-url: https://www.alphavantage.co
+
+marketaux:
+  api-key: ${MARKETAUX_API_KEY:}
+  base-url: https://api.marketaux.com/v1
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-3.1-flash-lite}
+
+telegram:
+  bot:
+    token: ${TELEGRAM_BOT_TOKEN:}
+    default-chat-id: ${TELEGRAM_CHAT_ID:0}
+
+scheduler:
+  shared-secret: ${SCHEDULER_SHARED_SECRET:local-dev-secret-change-me}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    de.maurice.finanzalert: INFO
