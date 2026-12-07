@@ -8,6 +8,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 
@@ -26,7 +28,10 @@ public class TradingSignalJpaEntity {
     @Column(nullable = false, length = 10)
     private Type type;
 
-    @Column(nullable = false)
+    // DB-Spalte ist NUMERIC(4,3) (exakte Dezimalstellen statt Gleitkomma);
+    // ohne explizites Mapping erwartet Hibernate fuer double float(53).
+    @JdbcTypeCode(SqlTypes.NUMERIC)
+    @Column(nullable = false, precision = 4, scale = 3)
     private double confidence;
 
     @Column(nullable = false, columnDefinition = "TEXT")
