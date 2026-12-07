@@ -32,6 +32,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <httpclient5.version>5.3.1</httpclient5.version>
         <springdoc.version>2.6.0</springdoc.version>
+        <!-- Override der Boot-3.3-Default-Version (1.19.x): erst ab 1.21.4 spricht
+             Testcontainers eine Docker-API-Version, die Docker Engine 29+ akzeptiert. -->
+        <testcontainers.version>1.21.4</testcontainers.version>
     </properties>
 
     <dependencyManagement>
